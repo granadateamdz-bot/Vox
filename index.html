@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOX Club — نادي التنشيط والتقديم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@600;700&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #fbf8f3;
+      --cream-card: #fffdf9;
+      --cream-soft: #f3ece0;
+      --sand-border: #e3d5be;
+      --espresso: #2c1810;
+      --cocoa: #4e2c1b;
+      --caramel: #9e6231;
+      --caramel-light: #c6884e;
+      --bronze-glow: #e4b682;
+      --ink-main: #24160f;
+      --ink-muted: #665246;
+      --white: #ffffff;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --shadow-soft: 0 12px 32px rgba(44, 24, 16, 0.08);
+      --shadow-card: 0 18px 42px rgba(78, 44, 27, 0.11);
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--ink-main);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(198, 136, 78, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 90% 18%, rgba(78, 44, 27, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(158, 98, 49, 0.08) 0%, transparent 45%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--caramel-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(78, 44, 27, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, var(--espresso), var(--caramel));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--cocoa);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+
+    .nav a:hover {
+      background: var(--cream-soft);
+      color: var(--caramel);
+    }
+
+    .nav .nav-cta {
+      background: linear-gradient(135deg, var(--cocoa), var(--caramel));
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(78, 44, 27, 0.2);
+    }
+
+    .nav .nav-cta:hover {
+      background: linear-gradient(135deg, var(--espresso), var(--cocoa));
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream-soft);
+      border: 1px solid var(--sand-border);
+      color: var(--cocoa);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--caramel), var(--caramel-light));
+    }
+
+    .hero-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(2.2rem, 4.4vw, 3.35rem);
+      line-height: 1.2;
+      color: var(--espresso);
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--cocoa), var(--caramel), var(--caramel-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      color: var(--caramel);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+      max-width: 590px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cocoa), var(--caramel));
+      color: var(--white);
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(78, 44, 27, 0.22);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(78, 44, 27, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--cream-card);
+      color: var(--cocoa);
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--sand-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--caramel);
+      background: var(--cream-soft);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 560px;
+    }
+
+    .stat-box {
+      background: var(--cream-card);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--caramel);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Logo Showcase Card */
+    .logo-showcase {
+      background: var(--white);
+      border: 1.5px solid var(--sand-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .logo-ring {
+      width: 230px;
+      height: 230px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #faf5ec 75%, #f1e5d1 100%);
+      border: 3px solid var(--caramel-light);
+      box-shadow:
+        0 14px 30px rgba(78, 44, 27, 0.14),
+        inset 0 0 0 8px rgba(228, 182, 130, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: none;
+    }
+
+    .showcase-caption {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .showcase-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 24px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--cream-soft);
+      border: 1px solid var(--sand-border);
+    }
+
+    .wave-bars span {
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--caramel-light), var(--cocoa));
+    }
+
+    .wave-bars span:nth-child(1) { height: 8px; }
+    .wave-bars span:nth-child(2) { height: 15px; }
+    .wave-bars span:nth-child(3) { height: 20px; }
+    .wave-bars span:nth-child(4) { height: 12px; }
+    .wave-bars span:nth-child(5) { height: 18px; }
+    .wave-bars span:nth-child(6) { height: 9px; }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background: var(--cream-soft);
+      border-top: 1px solid var(--sand-border);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--caramel);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+      color: var(--espresso);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Tracks Grid */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .track-card {
+      background: var(--cream-card);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .track-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cocoa), var(--caramel), var(--caramel-light));
+    }
+
+    .track-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--caramel-light);
+      box-shadow: var(--shadow-card);
+    }
+
+    .track-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--cream-soft);
+      border: 1px solid var(--sand-border);
+      color: var(--cocoa);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .track-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+
+    .track-text {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Join Form */
+    .join-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--cream-card);
+      border: 1.5px solid var(--sand-border);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--sand-border);
+      background: var(--white);
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(158, 98, 49, 0.14);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-notice {
+      display: none;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--cream-soft);
+      border: 1px solid var(--caramel-light);
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--espresso);
+      color: var(--cream-bg);
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--bronze-glow);
+      margin-bottom: 6px;
+    }
+
+    .footer-sub {
+      font-size: 0.84rem;
+      color: rgba(251, 248, 243, 0.78);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .tracks-grid {
+        grid-template-columns: 1fr;
+      }
+      .logo-ring {
+        width: 195px;
+        height: 195px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .join-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-box">
+        <div class="brand-badge" aria-hidden="true">
+          <!-- ضع مسار صورة الشعار هنا إذا أردت عرضها مباشرة -->
+          <img id="headerLogoImg" src="" alt="VOX Club Logo" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="2" width="6" height="11" rx="3" fill="#4e2c1b" />
+            <path d="M5 11C5 14.866 8.134 18 12 18C15.866 18 19 14.866 19 11" stroke="#9e6231" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M12 18V22M8.5 22H15.5" stroke="#2c1810" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-name">VOX Club</span>
+          <span class="brand-sub">نادي التنشيط والتقديم</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#about">عن النادي</a>
+        <a href="#tracks">مساراتنا</a>
+        <a href="#join" class="nav-cta">انضم إلى VOX</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          <span>منصة الصوت والحضور على الركح</span>
+        </div>
+
+        <h1 class="hero-title">
+          حيث يلتقي الصوت الواثق بالحضور المتميّز في <span>VOX Club</span>
+        </h1>
+        <div class="hero-en">ANIMATION &amp; HOSTING CLUB</div>
+
+        <p class="hero-desc">
+          نادي التنشيط والتقديم مساحة إبداعية لصقل مهارات التقديم، إدارة الحوار، الأداء الصوتي، والوقوف بثقة أمام الجمهور في الفعاليات والملتقيات الجامعية والثقافية.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#join" class="btn-primary">سجّل اهتمامك بالانضمام</a>
+          <a href="#tracks" class="btn-secondary">اكتشف مسارات التنشيط</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">03</div>
+            <div class="stat-label">مسارات تدريبية رئيسية</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">تطبيق عملي على المنصة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">VOX</div>
+            <div class="stat-label">صوت يعكس هوية الحدث</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Showcase Frame -->
+      <div class="logo-showcase">
+        <div class="logo-ring">
+          <!-- ضع رابط أو مسار صورة اللوجو داخل src لتظهر داخل الإطار الدائري -->
+          <img id="heroLogoImg" src="" alt="شعار نادي التنشيط والتقديم VOX Club" onload="this.style.display='block'; document.getElementById('fallbackLogoSvg').style.display='none';" onerror="this.style.display='none';" />
+
+          <!-- شعار بديل مدمج يظهر تلقائياً إذا لم تُضف رابط الصورة بعد -->
+          <svg id="fallbackLogoSvg" width="150" height="150" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="VOX Club Emblem">
+            <circle cx="90" cy="90" r="82" fill="#ffffff" stroke="#e3d5be" stroke-width="2" />
+            <text x="90" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="44" fill="#3b2013">VOX</text>
+            <path d="M26 116C68 96 118 98 156 122C118 106 70 105 26 116Z" fill="#c6884e" />
+            <text x="90" y="132" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="700" font-size="16" fill="#2c1810">نادي التنشيط والتقديم</text>
+            <text x="90" y="149" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="9" letter-spacing="1.8" fill="#665246">ANIMATION &amp; HOSTING CLUB</text>
+          </svg>
+        </div>
+
+        <div class="showcase-caption">VOX Club — نادي التنشيط والتقديم</div>
+        <div class="showcase-sub">هوية دافئة مستوحاة من دفء الصوت ورقيّ المنصة</div>
+
+        <div class="wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Tracks -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">رؤية النادي ومجالاته</span>
+        <h2 class="section-title">صوت واضح، إلقاء متزن، وتنشيط يصنع التفاعل</h2>
+        <p class="section-desc">
+          نعمل على إعداد منشّطين ومقدّمين قادرين على إدارة الفعاليات بسلاسة وحيوية، مع الحفاظ على الرصانة واللباقة أمام مختلف الجماهير.
+        </p>
+      </div>
+
+      <div id="tracks" class="tracks-grid">
+        <article class="track-card">
+          <div class="track-num">01</div>
+          <h3 class="track-title">التقديم والوقوف على المنصة</h3>
+          <p class="track-text">
+            إدارة الحفلات، الندوات، واللقاءات الرسمية بلغة واضحة وحضور واثق يربط الجمهور بموضوع اللقاء.
+          </p>
+        </article>
+
+        <article class="track-card">
+          <div class="track-num">02</div>
+          <h3 class="track-title">الأداء الصوتي والإلقاء</h3>
+          <p class="track-text">
+            تطوير مخارج الحروف، التحكم في نبرة الصوت والإيقاع، وتقديم النصوص والتعليقات الصوتية بإحساس متوازن.
+          </p>
+        </article>
+
+        <article class="track-card">
+          <div class="track-num">03</div>
+          <h3 class="track-title">التنشيط والتفاعل المباشر</h3>
+          <p class="track-text">
+            صناعة أجواء تفاعلية حيوية، طرح الأسئلة الذكية، والارتجال المنضبط للحفاظ على حيوية الفقرات.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Section -->
+  <section id="join" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">كن جزءاً من الفريق</span>
+        <h2 class="section-title">انضم إلى نادي التنشيط والتقديم VOX</h2>
+        <p class="section-desc">
+          اترك بياناتك ومسارك المفضّل لتكون على تواصل مع فريق النادي في الفعاليات والورشات القادمة.
+        </p>
+      </div>
+
+      <div class="join-card">
+        <form id="voxJoinForm" onsubmit="handleVoxSubmit(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">الاسم الكامل *</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="اكتب اسمك الكامل" />
+            </div>
+
+            <div class="field">
+              <label for="contactInfo">البريد الإلكتروني أو رقم الهاتف *</label>
+              <input type="text" id="contactInfo" name="contactInfo" required placeholder="example@email.com أو 05xxxxxxxx" />
+            </div>
+
+            <div class="field full">
+              <label for="trackSelect">المسار الذي يهمك أكثر *</label>
+              <select id="trackSelect" name="trackSelect" required>
+                <option value="">اختر المسار</option>
+                <option value="التقديم والوقوف على المنصة">التقديم والوقوف على المنصة</option>
+                <option value="الأداء الصوتي والإلقاء">الأداء الصوتي والإلقاء</option>
+                <option value="التنشيط والتفاعل المباشر">التنشيط والتفاعل المباشر</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="notes">نبذة قصيرة أو تجربة سابقة (اختياري)</label>
+              <textarea id="notes" name="notes" placeholder="شاركنا اهتماماتك في التقديم أو التنشيط أو التعليق الصوتي..."></textarea>
+            </div>
+
+            <div class="field full">
+              <button type="submit" class="btn-primary">إرسال طلب الانضمام</button>
+            </div>
+          </div>
+
+          <div id="voxNotice" class="form-notice" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-title">VOX Club — نادي التنشيط والتقديم</div>
+      <div class="footer-sub">Animation &amp; Hosting Club • جميع الحقوق محفوظة</div>
+    </div>
+  </footer>
+
+  <script>
+    // إذا أردت إظهار صورة اللوجو المرفوعة، ضع مسارها أو رابطها هنا:
+    const LOGO_SRC = "";
+
+    if (LOGO_SRC) {
+      const headerImg = document.getElementById("headerLogoImg");
+      const heroImg = document.getElementById("heroLogoImg");
+      if (headerImg) headerImg.src = LOGO_SRC;
+      if (heroImg) heroImg.src = LOGO_SRC;
+    }
+
+    function handleVoxSubmit(event) {
+      event.preventDefault();
+      const notice = document.getElementById("voxNotice");
+      const form = document.getElementById("voxJoinForm");
+      const nameVal = document.getElementById("fullName").value.trim();
+      const trackVal = document.getElementById("trackSelect").value;
+
+      notice.style.display = "block";
+      notice.textContent = `تم تسجيل طلبك بنجاح يا ${nameVal} في مسار "${trackVal}". يمكنك ربط النموذج بـ Web3Forms أو Google Forms لاستقبال الطلبات تلقائياً.`;
+      form.reset();
+    }
+  </script>
+</body>
+</html>
